@@ -26,25 +26,31 @@
 <body>
   <main class="app">
     <div class="app-header">
-      <h1>Todo App</h1>
+      <div class="app-title-group">
+        <p class="app-eyebrow">Daily focus</p>
+        <h1>Todo App</h1>
+        <p class="app-subtitle">A calmer space to capture tasks and keep momentum.</p>
+      </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
         Toggle theme
       </button>
     </div>
 
-    <form id="todo-form" class="todo-form">
-      <label for="todo-input" class="visually-hidden">Add a todo</label>
-      <input
-        id="todo-input"
-        type="text"
-        placeholder="Add a new todo..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit">Add</button>
-    </form>
+    <section class="todo-panel" aria-label="Todo manager">
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input" class="visually-hidden">Add a todo</label>
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="Add a new todo..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Add</button>
+      </form>
 
-    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    </section>
   </main>
 
   <script src="script.js"></script>
