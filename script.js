@@ -1,31 +1,56 @@
-const themeToggle = document.getElementById("theme-toggle");
 const todoForm = document.getElementById("todo-form");
 const todoInput = document.getElementById("todo-input");
 const todoList = document.getElementById("todo-list");
+const themeToggle = document.getElementById("theme-toggle");
 const themeStorageKey = "todo-theme";
 
-function getThemeLabel(theme) {
-  return theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+function getSystemTheme() {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function applyTheme(theme, shouldPersist = false) {
-  document.documentElement.dataset.theme = theme;
-  themeToggle.textContent = getThemeLabel(theme);
-  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+function getStoredTheme() {
+  try {
+    const theme = localStorage.getItem(themeStorageKey);
 
-  if (shouldPersist) {
+    if (theme === "dark" || theme === "light") {
+      return theme;
+    }
+  } catch (error) {
+    console.warn("Theme preference could not be read.", error);
+  }
+
+  return document.documentElement.dataset.theme || getSystemTheme();
+}
+
+function saveTheme(theme) {
+  try {
     localStorage.setItem(themeStorageKey, theme);
+  } catch (error) {
+    console.warn("Theme preference could not be saved.", error);
   }
 }
 
-themeToggle.addEventListener("click", () => {
-  const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
 
-  applyTheme(nextTheme, true);
-});
+  if (themeToggle) {
+    const isDark = theme === "dark";
+    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+}
 
-applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+applyTheme(getStoredTheme());
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    saveTheme(nextTheme);
+  });
+}
 
 todoForm.addEventListener("submit", (event) => {
   event.preventDefault();

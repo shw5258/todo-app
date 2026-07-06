@@ -6,11 +6,18 @@
   <title>Todo App</title>
   <script>
     (function () {
-      var storedTheme = localStorage.getItem("todo-theme");
-      var theme = storedTheme === "dark" || storedTheme === "light"
-        ? storedTheme
-        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var storageKey = "todo-theme";
+      var savedTheme = null;
+      var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var theme;
 
+      try {
+        savedTheme = localStorage.getItem(storageKey);
+      } catch (error) {
+        savedTheme = null;
+      }
+
+      theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme;
       document.documentElement.dataset.theme = theme;
     }());
   </script>
@@ -18,10 +25,12 @@
 </head>
 <body>
   <main class="app">
-    <header class="app-header">
+    <div class="app-header">
       <h1>Todo App</h1>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"></button>
-    </header>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        Toggle theme
+      </button>
+    </div>
 
     <form id="todo-form" class="todo-form">
       <label for="todo-input" class="visually-hidden">Add a todo</label>
