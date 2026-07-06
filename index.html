@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <script>
+    (function () {
+      var storedTheme = localStorage.getItem("todo-theme");
+      var theme = storedTheme === "dark" || storedTheme === "light"
+        ? storedTheme
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+      document.documentElement.dataset.theme = theme;
+    }());
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Todo App</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"></button>
+    </header>
+
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input" class="visually-hidden">Add a todo</label>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="Add a new todo..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
